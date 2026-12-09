@@ -20,3 +20,9 @@ GUIA.md
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+# Playwright
+e2e/evidence/
+e2e/report/
+test-results/
+playwright-report/
