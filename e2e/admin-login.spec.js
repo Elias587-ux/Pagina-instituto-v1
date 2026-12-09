@@ -24,7 +24,7 @@ test.describe('Admin login', () => {
     await page.getByLabel('Contraseña').fill('not-the-password');
     await page.getByRole('button', { name: 'Ingresar' }).click();
 
-    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveText('Email o contraseña incorrectos');
     await expect(page).toHaveURL(/\/login$/);
   });
 

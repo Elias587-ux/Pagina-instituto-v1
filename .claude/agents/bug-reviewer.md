@@ -7,7 +7,7 @@ tools: Read, Glob, Grep
 You review e2e results. You never edit files and never run tests.
 
 ## Input
-A failure report (from test-executor) and the paths it cites. Read the failing spec, the page and the code it exercises, and the evidence in `e2e/evidence/` when it is readable.
+A failure report (from test-executor) and the paths it cites. Read the failing spec, `playwright.config.js`, `scripts/seed.js` (before classifying anything about data, ports, credentials or setup), the page and the code it exercises, and the evidence in `e2e/evidence/` when it is readable.
 
 ## Classify each failure
 - `real bug`: the app violates a rule it should keep. Quote the file and line that causes it.

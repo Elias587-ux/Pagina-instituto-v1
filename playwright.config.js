@@ -24,10 +24,12 @@ module.exports = defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    // Seed first (it skips collections that already have data), then start the server.
-    // Both read MONGODB_URI from TEST_ENV, so only ies11_test is ever touched.
-    command: 'node scripts/seed.js && node server.js',
-    url: `http://localhost:${PORT}`,
+    // Reset the test database, seed it, then start the server. All three read MONGODB_URI
+    // from TEST_ENV, and the reset refuses any database whose name does not end in "_test".
+    command: 'node e2e/reset-test-db.js && node scripts/seed.js && node server.js',
+    // DB-backed readiness: /api/careers answers 503 until MongoDB is connected
+    // (/api/health returns 200 even when it is not).
+    url: `http://localhost:${PORT}/api/careers`,
     env: TEST_ENV,
     // Never reuse a running server: it could be pointing at the real database.
     reuseExistingServer: false,

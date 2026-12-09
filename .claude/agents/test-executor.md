@@ -18,7 +18,9 @@ Keep it short:
    - `app bug` (the page behaves wrongly),
    - `test bug` (selector, wrong expectation, race),
    - `data` (seed or test database state),
+   - `environment` (MongoDB down, browser not installed, server did not start, port in use),
    - `flaky` (passes on a second run).
+   A setup failure has no test name or assertion: report the failing command and its error line instead, as `environment`.
 3. Evidence paths: `e2e/evidence/` (screenshots, traces) and `e2e/report/`.
 
-If a test fails once, rerun only that test once to check for flakiness. Report both results. Do not suggest fixes beyond the hypothesis.
+If a test fails once, rerun only that test once with `npx playwright test <file-name>:<line-number>` to check for flakiness. Report both results. Do not suggest fixes beyond the hypothesis.
