@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "test:e2e": "playwright install chromium && playwright test",
     "seed": "node scripts/seed.js",
     "seed:reset": "node scripts/seed.js --reset",
     "import:real": "node scripts/import-real-data.js",
@@ -14,7 +15,7 @@
     "move:cloud": "node scripts/move-to-cloud.js"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -27,5 +28,8 @@
     "morgan": "^1.10.0",
     "nodemailer": "^10.5.0",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }
