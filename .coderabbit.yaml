@@ -1,0 +1,8 @@
+reviews:
+  profile: assertive
+  path_instructions:
+    - path: "e2e/**"
+      instructions: >
+        Review Playwright tests for brittle selectors (prefer getByRole/getByLabel),
+        fixed waits (waitForTimeout), assertions that would still pass if the feature
+        broke, and tests that depend on each other or on seed data without saying so.
